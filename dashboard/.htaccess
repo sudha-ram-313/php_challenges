@@ -1,0 +1,26 @@
+# Salt & Fuessel Dashboard — Apache Config
+
+# Deny direct access to sensitive directories
+<FilesMatch "\.(env|sql|md)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Redirect bare /dashboard/ to index.php
+    RewriteRule ^$ index.php [L]
+
+    # Block access to config/ and includes/ directly
+    RewriteRule ^(config|includes|sql)/ - [F,L]
+</IfModule>
+
+# Disable directory listing
+Options -Indexes
+
+# PHP settings
+<IfModule mod_php.c>
+    php_flag session.cookie_httponly On
+    php_flag session.use_strict_mode On
+</IfModule>
